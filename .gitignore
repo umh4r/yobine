@@ -3,3 +3,4 @@ node_modules/
 models/
 *.wav
 *.log
+.DS_Store
