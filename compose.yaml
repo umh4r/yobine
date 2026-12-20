@@ -1,0 +1,34 @@
+x-runtime: &runtime
+  build:
+    context: .
+    target: runtime
+  init: true
+  # PC 上の会話 API（Ollama、LM Studio など）に host.docker.internal で接続する。
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  volumes:
+    - models:/app/models
+    - ./characters.json:/app/characters.json:ro
+
+services:
+  bot:
+    <<: *runtime
+    env_file:
+      - path: ./.env
+        required: false
+    stop_grace_period: 15s
+
+  demo:
+    <<: *runtime
+    profiles: [demo]
+    working_dir: /app/output
+    command: ["node", "/app/src/demo.ts", "--model=chibi-llm"]
+
+  check:
+    profiles: [check]
+    build:
+      context: .
+      target: check
+
+volumes:
+  models:

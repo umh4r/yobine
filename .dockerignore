@@ -1,0 +1,11 @@
+**
+!package.json
+!package-lock.json
+!LICENSE
+!tsconfig.json
+!.oxlintrc.json
+!characters.json
+!src/
+!src/*.ts
+!test/
+!test/*.ts

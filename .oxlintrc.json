@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "options": {
+    // 型情報を使うルール（oxlint-tsgolint）を有効にする。
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    // モデル取得やコマンド登録は意図的に1件ずつ実行する。
+    "no-await-in-loop": "off",
+    // JSON と Worker の境界では、検証とセットで型アサーションを使う。
+    "typescript/no-unsafe-type-assertion": "off",
+
+    // Promise の扱い漏れは Bot の異常終了につながる。
+    "typescript/no-floating-promises": ["error", {
+      "allowForKnownSafeCalls": [{ "from": "package", "package": "node:test", "name": ["test", "describe", "it", "suite"] }]
+    }],
+    "typescript/no-misused-promises": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    "import/no-cycle": "error",
+
+    // 読みやすさの下限を保つ。
+    "complexity": ["error", { "max": 20 }],
+    "max-depth": ["error", { "max": 3 }],
+    "max-params": ["error", { "max": 4 }],
+    "max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }],
+    "curly": ["error", "multi-line"],
+    "eqeqeq": "error",
+    "no-else-return": "error",
+    "no-multi-assign": "error",
+    "no-nested-ternary": "error",
+    "prefer-const": "error"
+  },
+  "overrides": [
+    {
+      // テストではモックの組み立てと長いシナリオを許容する。
+      "files": ["test/**/*.ts"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-misused-promises": "off",
+        "max-lines-per-function": "off"
+      }
+    }
+  ]
+}

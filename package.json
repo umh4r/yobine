@@ -1,0 +1,32 @@
+{
+  "name": "chibi-call",
+  "version": "0.6.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Discord voice chat in Japanese with local chibi models",
+  "engines": {
+    "node": "26.15.1"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/bot.ts",
+    "demo": "node --env-file-if-exists=.env src/demo.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:models": "node src/demo.ts --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src test",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@discordjs/voice": "0.19.2",
+    "chibi-runtime": "0.1.0",
+    "discord.js": "14.28.1",
+    "opusscript": "0.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2"
+  }
+}
